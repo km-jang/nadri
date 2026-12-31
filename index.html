@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>주말 나들이 세 곳</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#f5eedb;--sheet:#fdf9ec;--ink:#1d4633;--soft:#53694f;--line:#cdbf97;--land:#dfe5c1;--water:#bcd8d6;--tan:#ee8433;--tanink:#2b1705}
+*{box-sizing:border-box}
+html{background:var(--paper);color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:480px;min-height:100vh;color:var(--ink);font:17px/1.5 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+button,select,input{font:inherit;color:inherit}
+button,.acts a{min-height:44px;cursor:pointer;touch-action:manipulation}
+/* 누르는 동안의 모양. 휴대폰 기본 하늘색 네모 대신 살짝 작아지고 짙어진다 */
+html{-webkit-tap-highlight-color:transparent}
+button,.acts a,.ages label,.mark{transition:scale .1s,box-shadow .1s,filter .1s}
+:is(button,.acts a,.ages label,.mark):active{scale:.95}
+:is(button,.acts a,.ages label):active{box-shadow:inset 0 0 0 99px rgba(29,70,51,.2)}
+.fill:is(button,a):active{box-shadow:inset 0 0 0 99px rgba(0,0,0,.35)}
+.mark:active{filter:brightness(.8)}
+@media (prefers-reduced-motion:reduce){:is(button,.acts a,.ages label,.mark):active{scale:none}}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+.test{margin:0 -16px;padding:4px 16px;background:var(--ink);color:#fff;font-size:14px;text-align:center}
+header{gap:10px;display:flex;align-items:center;justify-content:space-between;padding:8px 0 2px}
+h1{margin:0;font-size:23px;letter-spacing:-.02em}
+.plain{background:none;border:1.5px solid var(--ink);border-radius:8px;padding:6px 14px}
+.main{width:100%;min-height:54px;border:0;border-radius:10px;background:var(--tan);color:var(--tanink);font-weight:700;font-size:18px}
+.days{display:flex;gap:8px}
+.days button{flex:1 1 auto;padding:1px 2px;white-space:nowrap;background:none;border:0;border-bottom:3px solid var(--line);font-weight:600}
+.days button[aria-pressed=true]{border-color:var(--ink);font-weight:800}
+.cond{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 4px;color:var(--soft);font-size:15px}
+.cond p{margin:0;white-space:pre-line}
+.sky{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:0 0 6px;color:var(--soft);font-size:14px}
+.sky a{padding:4px 0}
+.sky a,.small a{color:inherit;white-space:nowrap}
+.sky .plain{color:var(--ink);font-weight:700;padding:6px 10px}
+#skyMsg{margin:0 0 6px;font-weight:700;font-size:16px}
+.cond b{color:var(--ink);white-space:nowrap}
+.cond .plain{flex:none;white-space:pre-line;line-height:1.25;color:var(--ink);font-weight:700;padding:6px 10px}
+.map{display:block;width:100%;border:1.5px solid var(--line);background:var(--land)}
+.place,.ghost{position:relative;margin:10px 0 0;padding:10px 12px;background:var(--sheet);border:1.5px solid var(--line);display:grid;grid-template-columns:56px 1fr;column-gap:12px}
+.pic{width:56px;height:56px}
+:is(.place,.ghost) h2{margin:0;font-size:19px;line-height:1.35}
+.place h2:focus{outline:none}
+.facts{margin:0;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;font-weight:600;font-size:16px}
+.facts .shut{padding:0 5px;border:1.5px solid #b63d2e;border-radius:5px;background:#fff;color:#a02f22;font-size:13px;line-height:1.5}
+.facts svg{width:20px;height:20px;vertical-align:-4px;margin-right:3px}
+.why span{display:inline-block}
+.lead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 8px}
+.lead .plain{flex:none;padding:6px 10px;font-weight:700;white-space:nowrap}
+.how{margin:0;font-weight:700;font-size:16px}
+.why{margin:1px 0 0;color:var(--soft);font-size:15px;line-height:1.45}
+.acts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.acts>*{min-height:44px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:8px;text-decoration:none;font-weight:700;font-size:16px;padding:4px 0}
+.fill{background:var(--ink);color:#fff}
+.weak{background:none;border-color:var(--line);font-weight:600}
+.note{margin:14px 0;padding:12px 14px;border-left:4px solid var(--ink);background:var(--sheet)}
+.note p{margin:0 0 8px}
+.note p:last-child{margin:0}
+.turn{display:flex;gap:8px;margin-top:16px}
+.turn .plain{flex:none;font-weight:700}
+.start{padding:16px 0}
+#scene{margin-top:18px}
+#keep{width:100%;margin-top:14px;font-weight:700}
+.start .lab{margin-top:0}
+.start .small{margin:6px 0 10px}
+.start p{margin:0 0 16px}
+select{width:100%;min-height:48px;padding:8px 10px;border:1.5px solid var(--ink);border-radius:8px;background:var(--sheet)}
+label.f,.lab{display:block;font-weight:700;margin:18px 0 6px}
+dialog{width:min(480px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 auto;border:0;padding:0 16px 32px;background:var(--paper);color:var(--ink)}
+.range{display:flex;align-items:center;gap:12px}
+.range input{flex:1;min-width:0;height:44px;accent-color:var(--ink)}
+.range output{min-width:4em;text-align:right;font-weight:800;font-size:20px}
+.ages{display:flex;gap:8px}
+.ages label{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--ink);border-radius:8px;background:var(--sheet)}
+.ages input{width:20px;height:20px;accent-color:var(--ink)}
+.tops{display:flex;gap:8px;flex:none}
+.tops .plain{padding:6px 11px;white-space:nowrap}
+/* 담기. 카드 오른쪽 위 귀퉁이에 붙인 책갈피 */
+.save{position:absolute;top:0;right:0;min-width:64px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:4px;background:none;border:0;border-radius:0 0 0 8px;font-size:14px;font-weight:700;color:var(--soft)}
+.save+h2{padding-right:58px}
+.save svg{width:16px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.save[aria-pressed=true]{color:var(--ink)}
+.save[aria-pressed=true] svg{fill:var(--tan)}
+.kept{list-style:none;margin:0;padding:0}
+.kept .place{grid-template-columns:44px 1fr}
+.kept .pic{width:44px;height:44px}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.log button{flex:none}
+.small{color:var(--soft);font-size:15px;margin:6px 0}
+/* 알림은 바뀐 카드 위에 끼워 넣는다. 떠 있지 않아 어느 단추도 가리지 않는다 */
+/* 날씨를 기다리는 동안 보이는 빈 종이. 약도와 카드가 들어올 자리다 */
+#blank div{height:142px;margin:10px 0 0;background:var(--sheet);border:1.5px dashed var(--line);animation:wait 1.2s ease-in-out infinite alternate}
+#blank div:first-child{height:170px;background:var(--land)}
+#blank div:nth-child(2){animation-delay:.15s}
+#blank div:nth-child(3){animation-delay:.3s}
+#blank div:nth-child(4){animation-delay:.45s}
+@keyframes wait{from{opacity:.4}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#blank div{animation:none}}
+.full{margin:2px 0 0;font-size:15px;font-weight:700}
+.send{margin:14px 0 0}
+.send .plain{width:100%;font-weight:700}
+.send p{margin:6px 0 0}
+.send textarea{width:100%;height:9em;margin-top:6px;padding:8px 10px;font:inherit;font-size:15px;color:inherit;background:var(--sheet);border:1.5px solid var(--ink);border-radius:8px}
+#toast,.strip{position:relative;z-index:1;margin:10px 0 0;padding:7px 4px 7px 12px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:#fff;border-radius:8px;font-size:15px}
+#toast button,.strip button{background:none;border:0;color:#fff;text-decoration:underline;font-weight:700;flex:none;padding:6px 10px}
+/* 떼어 내는 옛 카드를 잠깐 얹는 자리. 누르는 것은 막지 않고 화면 밖으로 넘치지 않게 자른다 */
+#result{position:relative}
+#peel{position:absolute;inset:0 -16px;overflow:hidden;pointer-events:none}
+#peel .ghost{position:absolute;margin:0}
+.stamp{position:absolute;right:18px;top:8px;width:84px;height:84px;display:grid;place-items:center;border:5px double currentColor;border-radius:50%;background:#fdf9ec;color:#b63d2e;font-weight:800;font-size:20px;transform:rotate(-14deg)}
+.stamp.bad{color:var(--soft)}
+.mark{transform-box:fill-box;transform-origin:center;cursor:pointer;touch-action:manipulation}
+.mark:focus{outline:none}
+.mark:focus-visible>circle{stroke:var(--ink);stroke-width:3}
+.place.here{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#rule{margin:12px 0 0}
+#nth{margin:8px 0 0;font-weight:700;font-size:16px}
+.nb{white-space:nowrap}
+@media (max-width:350px){h1{font-size:18px}.tops{gap:5px}.tops .plain{padding:6px 7px;font-size:15px}.acts{gap:6px}.days button{font-size:16px}.acts>*{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="test" id="test">시험판입니다. 장소는 가짜, 날씨는 실제 예보입니다.</div>
+<header><h1>주말 나들이 세 곳</h1><div class="tops"><button class="plain" id="openSaved" type="button" hidden>담은 곳</button><button class="plain" id="openSet" type="button">설정</button></div></header>
+<main>
+  <section id="start" class="start">
+    <p id="startMsg">지금 계신 곳에서 가까운 곳을 고르려고 위치를 씁니다. 정확한 위치는 저장하지 않습니다.</p>
+    <span class="lab" id="startAgeLab">아이 나이 (여러 개 고를 수 있습니다)</span>
+    <div class="ages" id="startAges" role="group" aria-labelledby="startAgeLab"></div>
+    <p class="small" id="startAgeMsg"></p>
+    <button class="main" id="gps" type="button">내 위치로 찾기</button>
+    <label class="f" for="region">지역을 직접 고르기</label>
+    <select id="region"></select>
+    <button class="plain" id="keep" type="button" hidden>바꾸지 않고 돌아가기</button>
+    <div id="scene"></div>
+  </section>
+  <section id="result" hidden>
+    <div class="days" id="days"></div>
+    <div class="cond" id="cond"></div>
+    <div class="sky" id="sky"></div>
+    <p id="skyMsg" role="status"></p>
+    <div id="blank" aria-hidden="true" hidden><div></div><div></div><div></div><div></div></div>
+    <div class="lead"><p class="how" id="how"></p><button class="plain" id="moreTop" data-act="more" type="button">다른 세 곳</button></div>
+    <div id="map"></div>
+    <p id="nth" hidden></p>
+    <div id="cards" aria-live="polite"></div>
+    <p class="small" id="rule">빼기를 누르면 계속 안 나옵니다. 다녀왔어요는 좋았으면 60일 동안, 별로였으면 계속 안 나옵니다.</p>
+    <div id="notice"></div>
+    <div class="send" id="send"><button class="plain" data-act="send" type="button"></button><div role="status"></div></div>
+    <div class="turn"><button class="plain" id="back" data-act="back" type="button">앞의 세 곳</button><button class="main" id="more" data-act="more" type="button">다른 세 곳</button></div>
+    <div id="peel" aria-hidden="true"></div>
+  </section>
+</main>
+<dialog id="saved" aria-labelledby="savedTitle">
+  <header><h1 id="savedTitle">담은 곳</h1><button class="plain" id="closeSaved" type="button">닫기</button></header>
+  <ul class="kept" id="kept" aria-live="polite"></ul>
+  <div class="send" id="sendSaved"><button class="plain" type="button">담은 곳 보내기</button><p class="small" id="sendTen">최근 열 곳만 보냅니다.</p><div role="status"></div></div>
+  <p class="small">이 휴대폰에만 저장됩니다. 시간은 지금 출발지에서 차로 걸리는 어림입니다.</p>
+</dialog>
+<dialog id="set" aria-labelledby="setTitle">
+  <header><h1 id="setTitle">설정</h1><button class="plain" id="closeSet" type="button">닫기</button></header>
+  <label class="f" for="limit">차로 갈 수 있는 시간</label>
+  <div class="range"><input id="limit" type="range" min="20" max="120" step="10"><output id="limitOut" for="limit"></output></div>
+  <p class="small">가까운 곳부터 고르기 때문에 시간을 늘려도 첫 세 곳은 그대로일 수 있습니다. 더 먼 곳은 다른 세 곳을 누르면 이어서 나옵니다.</p>
+  <span class="lab" id="ageLab">아이 나이</span>
+  <div class="ages" id="ages" role="group" aria-labelledby="ageLab"></div>
+  <p class="small" id="ageMsg"></p>
+  <p class="small">여러 나이를 고르면 모두에게 맞는 곳부터 보입니다.</p>
+  <span class="lab">출발지</span>
+  <p class="small" id="fromNow"></p>
+  <button class="plain" id="changeFrom" type="button">출발지 바꾸기</button>
+  <span class="lab">다녀온 곳과 뺀 곳</span>
+  <p class="small">되돌리면 다시 추천에 나옵니다.</p>
+  <ul class="log" id="log"></ul>
+  <span class="lab">날씨 자료</span>
+  <p class="small"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> 예보를 반올림해 보입니다. 비 확률은 밤까지 넣은 하루 최고값입니다. 이용 조건은 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY 4.0</a>입니다. 예보를 받을 때 약 10km 단위로 줄인 위치를 보냅니다.</p>
+  <div id="tryWx" hidden><label class="f" for="wx">날씨 고르기 (시험용)</label>
+  <select id="wx"><option value="real">실제 예보</option><option value="ok">맑고 선선함</option><option value="rain">비</option><option value="cold">추움</option><option value="hot">더움</option><option value="none">날씨를 못 받음</option></select></div>
+</dialog>
+
+<script id="core">
+/* 고르는 규칙. 화면과 저장소를 건드리지 않아 시험에서 그대로 불러 쓴다. */
+const AGES = { a: '0~2세', b: '3~5세', c: '6~9세' };
+// io: in 실내, out 야외. 원자료에서 모르면 야외로 본다.
+const KINDS = {
+  park:   { name: '공원',         ages: 'abc', io: 'out' },
+  zoo:    { name: '동물원',       ages: 'abc', io: 'out' },
+  aqua:   { name: '수족관',       ages: 'abc', io: 'in' },
+  kids:   { name: '어린이박물관', ages: 'bc',  io: 'in' },
+  craft:  { name: '체험장',       ages: 'bc',  io: 'out' },
+  museum: { name: '과학관',       ages: 'c',   io: 'in' },
+  play:   { name: '놀이공원',     ages: 'c',   io: 'out' },
+  event:  { name: '행사',         ages: 'bc',  io: 'out' }
+};
+const MAX_MIN = 120, REVISIT_DAYS = 60, SHOWN_DAYS = 28;
+const round2 = n => Math.round(n * 100) / 100;
+// 현재 위치를 0.01도 칸으로 줄인다. 앞서 쓴 칸에서 조금 벗어난 정도면 그 칸을 그대로 써서 경계에서 추천이 바뀌지 않게 한다
+const snap = (lat, lon, here) => here && Math.abs(lat - here.lat) < .008 && Math.abs(lon - here.lon) < .008 ? here : { lat: round2(lat), lon: round2(lon) };
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parseDay = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const dayGap = (a, b) => Math.round((parseDay(b) - parseDay(a)) / 864e5);
+const inKorea = (lat, lon) => lat >= 33 && lat <= 38.7 && lon >= 124.5 && lon <= 132;
+
+function weekend(now) {
+  const add = n => ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() + n));
+  const w = now.getDay();
+  if (w === 0) return [add(0), add(6)];
+  return [add(6 - w), add(7 - w)];
+}
+function km(a, b) {
+  const r = Math.PI / 180, s = Math.sin((b.lat - a.lat) * r / 2), t = Math.sin((b.lon - a.lon) * r / 2);
+  return 12742 * Math.asin(Math.sqrt(s * s + Math.cos(a.lat * r) * Math.cos(b.lat * r) * t * t));
+}
+// 도로 거리는 직선의 1.3배, 처음 10km는 시속 25km, 그다음은 시속 60km, 주차 5분
+function minutes(straight) {
+  const road = straight * 1.3;
+  return Math.min(road, 10) / 25 * 60 + Math.max(0, road - 10) + 5;
+}
+// 실내만 고를 까닭. 빈 글자면 괜찮은 날씨, null이면 날씨를 모름. 한 값만 비면 있는 값으로 궂은지만 본다
+function badWeather(w) {
+  if (!w) return null;
+  const { rain = null, high = null } = w;
+  if (rain !== null && rain >= 60) return '비 예보라';
+  if (high !== null && high <= 3) return '추워서';
+  if (high !== null && high >= 32) return '더워서';
+  return rain === null || high === null ? null : '';
+}
+/* 실제 예보. 약 10km 단위로 줄인 자리마다 { at 받은 때, days { 날짜: { rain, high } } }를 둔다 */
+const HOUR = 36e5, FRESH = 3 * HOUR, USABLE = 12 * HOUR, MAX_CASTS = 5;
+const cellOf = o => o.lat.toFixed(1) + ',' + o.lon.toFixed(1);
+const castUrl = cell => { const [lat, lon] = cell.split(','); return `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=precipitation_probability_max,temperature_2m_max&timezone=Asia%2FSeoul&forecast_days=8`; };
+const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const within = (v, lo, hi) => typeof v === 'number' && v >= lo && v <= hi ? Math.round(v) + 0 : null; // 0을 더해 영하 0도를 없앤다
+function dayCasts(rows) { // [날짜, 비 확률, 최고기온]에서 쓸 수 있는 것만 남긴다
+  const days = {};
+  for (const [d, a, b] of rows) {
+    const rain = within(a, 0, 100), high = within(b, -60, 60);
+    if (/^\d{4}-\d\d-\d\d$/.test(d) && (rain !== null || high !== null)) days[d] = { rain, high };
+  }
+  return Object.keys(days).length ? days : null;
+}
+function readCast(raw, now) { // 서비스의 답. 쓸 것이 없으면 null
+  const d = isObj(raw) && isObj(raw.daily) ? raw.daily : {}, list = v => Array.isArray(v) ? v : [];
+  const rain = list(d.precipitation_probability_max), high = list(d.temperature_2m_max), days = dayCasts(list(d.time).map((t, i) => [t, rain[i], high[i]]));
+  return days && { at: now, days };
+}
+function cleanCasts(raw) {
+  const out = {};
+  for (const [cell, e] of Object.entries(isObj(raw) ? raw : {})) {
+    const days = /^\d\d\.\d,\d{3}\.\d$/.test(cell) && isObj(e) && Number.isFinite(e.at) && isObj(e.days) ? dayCasts(Object.entries(e.days).filter(([, v]) => isObj(v)).map(([d, v]) => [d, v.rain, v.high])) : null;
+    if (days) out[cell] = { at: e.at, days };
+  }
+  return out;
+}
+// 12시간이 지났거나 받은 때가 앞날인 것(휴대폰 시계가 바뀐 것)은 버리고 최근 다섯 곳만 둔다
+const keepCasts = (casts, now) => Object.fromEntries(Object.entries(casts).filter(([, e]) => now - e.at >= 0 && now - e.at < USABLE).sort((a, b) => b[1].at - a[1].at).slice(0, MAX_CASTS));
+function castTime(at, now) { const t = new Date(at); return (ymd(t) === ymd(new Date(now)) ? '오늘 ' : '어제 ') + t.getHours() + '시 예보'; }
+// 앞선 날의 첫 화면에 보인 곳은 뒤로 미룬다. 1주 안 25점, 한 주 지날 때마다 5점씩 줄고 4주가 지나면 없다
+function shownCut(c) {
+  const cut = {};
+  for (const [d, ids] of [...Object.entries(c.shown || {}), ...Object.entries(c.also || {})]) {
+    const gap = dayGap(d, c.date);
+    if (gap > 0 && gap <= SHOWN_DAYS) for (const id of ids) cut[id] = Math.max(cut[id] || 0, 30 - 5 * Math.ceil(gap / 7));
+  }
+  return cut;
+}
+// c: { origin, date, limit, ages, weather, visits, removed, shown }. shown은 날짜마다 첫 화면에 보인 장소 번호, also는 날씨가 바뀌어 다시 고르기 전에 보인 번호
+function ranked(places, c) {
+  const out = new Set(c.removed.map(r => r.id)), kind = {};
+  for (const v of c.visits) {
+    const k = kind[v.kind] || (kind[v.kind] = { good: 0, bad: 0 });
+    k[v.rate]++;
+    if (v.rate === 'bad' || dayGap(v.date, c.date) < REVISIT_DAYS) out.add(v.id);
+  }
+  const week = parseDay(c.date).getDay(), list = [], cut = shownCut(c);
+  for (const p of places) {
+    const K = KINDS[p.kind];
+    if (!K || out.has(p.id) || ![...c.ages].some(a => K.ages.includes(a))) continue;
+    if (p.closed && p.closed.includes(week)) continue;
+    if (p.kind === 'event' && !(p.from <= c.date && c.date <= p.to)) continue;
+    const min = minutes(km(c.origin, p));
+    if (min > c.limit) continue;
+    const k = kind[p.kind] || { good: 0, bad: 0 };
+    list.push({ ...p, min, io: p.io || K.io, late: !!cut[p.id], whole: [...c.ages].every(a => K.ages.includes(a)), liked: k.good > k.bad,
+      score: 100 - min * .5 + Math.min(15, k.good * 5) - Math.min(15, k.bad * 5) - (cut[p.id] || 0) });
+  }
+  return list.sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : 1));
+}
+// 순위에서 n곳을 뽑는다. keep은 이미 화면에 있는 곳
+function pick(list, n, weather, keep = [], skip = []) {
+  const got = [], seen = new Set([...skip, ...keep.map(p => p.id)]);
+  const kinds = new Set(keep.map(p => p.kind)), bad = badWeather(weather);
+  const take = (pool, fresh) => {
+    for (const p of pool) {
+      if (got.length >= n) return;
+      if (seen.has(p.id) || (fresh && kinds.has(p.kind))) continue;
+      got.push(p); seen.add(p.id); kinds.add(p.kind);
+    }
+  };
+  // 고른 나이에 모두 맞는 곳을 먼저 쓰고, 모자라면 일부에만 맞는 곳으로 채운다. 앞서 보인 곳은 그다음이라 매주 같은 곳이 되풀이되지 않는다. 그 안에서는 종류가 다른 곳부터
+  const steps = list.every(p => p.whole) ? [() => true] : [p => p.whole && !p.late, p => !p.whole && !p.late, p => p.whole, () => true];
+  for (const pool of bad ? [list.filter(p => p.io === 'in'), list] : [list]) for (const step of steps) {
+    const fit = pool.filter(step); take(fit, true); take(fit, false);
+  }
+  if (bad === null && got.length) { // 날씨를 모르면 실내와 야외를 섞는다
+    const all = [...keep, ...got];
+    const need = !all.some(p => p.io === 'in') ? 'in' : !all.some(p => p.io === 'out') ? 'out' : '';
+    const pool = need && all.length > 1 ? list.filter(p => p.io === need && !seen.has(p.id)) : [], rest = all.slice(0, -1);
+    const swap = pool.find(p => p.whole && !rest.some(q => q.kind === p.kind)) || pool.find(p => p.whole) || pool[0];
+    if (swap) got[got.length - 1] = swap;
+  }
+  return got;
+}
+const shownMin = p => Math.max(5, Math.round(p.min / 5) * 5);
+// 어림 시간을 직선거리로 되돌린다. 약도의 시간 고리에 쓴다
+function reach(min) { const t = min - 5; return (t <= 24 ? t * 25 / 60 : t - 14) / 1.3; }
+const oneKind = cards => cards.length === 3 && cards.every(q => q.kind === cards[0].kind);
+const side = (o, p) => ['동쪽', '북동쪽', '북쪽', '북서쪽', '서쪽', '남서쪽', '남쪽', '남동쪽'][Math.round(Math.atan2(p.lat - o.lat, (p.lon - o.lon) * Math.cos(o.lat * Math.PI / 180)) / (Math.PI / 4)) + 8 & 7];
+const NTH = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
+const nthName = n => NTH[n] ? NTH[n] + ' 번째' : n + '번째';
+// 앞선 날 가운데 가장 가까운 날의 첫 화면에 보인 종류. 하나라도 종류를 모르면 견주지 않는다
+function lastKinds(places, c) {
+  const day = Object.keys(c.shown || {}).filter(d => { const g = dayGap(d, c.date); return g > 0 && g <= SHOWN_DAYS && c.shown[d].length; }).sort().pop();
+  const kinds = day ? c.shown[day].map(id => (places.find(p => p.id === id) || {}).kind) : [];
+  return day && kinds.every(Boolean) ? { day, kinds } : null;
+}
+// 카드마다 실제 근거를 적는다. cards는 함께 보이는 곳, list는 조건에 맞는 전체. why는 거리 아닌 근거, near는 거리, age는 일부 나이에만 맞음
+function grounds(p, cards, list, c) {
+  const bad = badWeather(c.weather), why = [], near = [];
+  if (bad && p.io === 'in') why.push(bad + ' 실내');
+  else if (bad) why.push(list.some(q => q.io === 'in' && !cards.some(o => o.id === q.id)) ? '실내는 앞에서 다 보여 드려 야외' : '맞는 실내가 더 없어 야외');
+  if (p.liked) why.push('전에 좋았던 종류');
+  if (p.kind === 'event') { const t = parseDay(p.to); why.push(p.to === c.date ? '이날까지 하는 행사' : (t.getMonth() + 1) + '월 ' + t.getDate() + '일까지 하는 행사'); }
+  if (c.last && !c.last.kinds.includes(p.kind)) why.push((dayGap(c.last.day, c.date) === 1 ? '전날' : '지난번') + ' 추천과 다른 종류');
+  if (c.ages.length > 1 && p.whole) why.push('아이 모두에게 맞음');
+  const same = list.filter(q => q.kind === p.kind), nth = same.filter(q => q.min < p.min).length + 1, i = cards.findIndex(q => q.id === p.id);
+  if (cards.length > 1 && cards.every(q => q.id === p.id || shownMin(q) > shownMin(p))) near.push('이 가운데 가장 가까움');
+  else if (oneKind(cards)) { // 모두 같은 종류면 순위 대신 앞 카드와 다른 점을 적는다
+    const gap = i > 0 ? shownMin(p) - shownMin(cards[i - 1]) : null;
+    if (gap !== null) near.push(!gap ? '앞 카드와 비슷한 거리' : `앞 카드보다 ${Math.abs(gap)}분 더 ${gap > 0 ? '멂' : '가까움'}`);
+    near.push('출발지 ' + side(c.origin, p));
+  } else near.push(([...c.visits, ...c.removed].some(v => v.kind === p.kind) ? '남은 ' : '') + KINDS[p.kind].name + (nth > 5 ? ` ${same.length}곳` : '') + ' 가운데 ' + (nth === 1 ? '가장' : nthName(nth) + '로') + ' 가까움');
+  const fit = [...c.ages].filter(a => KINDS[p.kind].ages.includes(a));
+  return { why, near, age: fit.length < c.ages.length ? [fit.map(a => AGES[a]).join('·') + '에게만 맞음'] : [] };
+}
+// 다른 카드에 없는 근거를 앞세워 둘까지 보인다. 거리는 시간 표시와 겹치는 말이라 달리 적을 것이 없을 때만 쓴다
+function reason(p, cards, list, c) {
+  const others = cards.filter(q => q.id !== p.id).map(q => { const g = grounds(q, cards, list, c); return [...g.why, ...g.near, ...g.age]; });
+  const shared = t => others.filter(o => o.includes(t)).length, differ = a => a.filter(t => !others.length || shared(t) < others.length).sort((a, b) => shared(a) - shared(b)); // 모든 카드에 같은 말은 윗줄 요약에 맡긴다
+  const { why, near, age } = grounds(p, cards, list, c), first = badWeather(c.weather) && p.io === 'out' ? why.splice(0, 1) : []; // 궂은 날 야외인 까닭은 늘 먼저
+  const own = [...first, ...differ(why)], far = own.length || differ(age).length ? [] : differ(near);
+  const say = [...own, ...far];
+  return (say.length || age.length ? say : [...why, ...near]).slice(0, 2 - age.length).concat(age); // 일부 나이에만 맞는다는 말은 모든 카드에 같아도 빼지 않는다
+}
+function summary(cards, c, list = []) {
+  const bad = badWeather(c.weather), has = io => cards.some(p => p.io === io), whole = cards.every(p => p.whole);
+  const cut = shownCut(c), top = Math.max(...cards.map(p => p.min)), later = list.some(p => cut[p.id] && p.min < top && (p.whole || !whole) && !cards.some(q => q.id === p.id)) ? '앞서 본 곳은 미루고 ' : '';
+  const lead = bad === null ? (has('in') && has('out') ? '날씨를 몰라 실내와 야외를 섞어 골랐습니다. ' : '날씨를 받지 못했습니다. ')
+    : !bad ? '' : has('in') ? bad + ' 실내부터 고르고, ' : bad + ' 실내를 찾았지만 남은 곳이 야외뿐입니다. '; // 설명이 길어지지 않게 까닭이 여럿이면 앞선 것만 적는다
+  if (bad && !has('in') && cards.length > 1) return lead + (later ? '앞서 본 곳은 미뤘습니다.' : '');
+  if (cards.length === 1) return lead + later + '남은 한 곳입니다.';
+  const sorted = cards.every((p, i) => !i || shownMin(cards[i - 1]) <= shownMin(p)); // 한 장만 바뀌면 순서가 어긋난다
+  const fit = !later && !lead && whole && list.some(p => !p.whole) ? '아이 모두에게 맞고 ' : '';
+  const say = lead + later + fit + (sorted ? '가까운 곳부터 ' : '가까운 곳 위주로 ');
+  const mixed = bad === null && has('in') && has('out'), done = later ? lead + '앞서 본 곳은 미뤘습니다. ' : mixed ? lead : bad ? bad + (cards.every(p => p.io === 'in') ? ' 실내를 골랐고, ' : ' 실내부터 골랐습니다. ') : say + '골랐습니다. ';
+  const distinct = new Set(cards.map(p => p.kind)).size === cards.length;
+  if (mixed && (distinct || later)) return done.trim();
+  if (distinct) return lead + later + fit + (sorted ? '가까운 곳부터 ' : '가까운 곳을 ') + '종류별로 골랐습니다.';
+  // 겹친 까닭. 고를 수 있던 범위에 종류가 몇 가지였는지로 가른다
+  const inside = bad && cards.every(p => p.io === 'in'), pool = list.filter(p => !inside || p.io === 'in'), kinds = [...new Set(pool.filter(p => !whole || p.whole).map(p => p.kind))];
+  const what = (whole && pool.some(p => !p.whole) ? '모두에게 ' : '') + (inside ? '맞는 실내는 ' : '맞는 곳은 ');
+  return done + (kinds.length === 1 ? `${what}${KINDS[kinds[0]].name}뿐입니다.`
+    : oneKind(cards) ? `남은 종류가 적어 모두 ${KINDS[cards[0].kind].name}입니다.`
+    : kinds.length === 2 ? `${what}두 종류뿐입니다.` : '남은 종류가 적어 겹칩니다.');
+}
+// 약도에 스티커를 놓을 자리. 스티커가 출발지, 위치 점, 다른 스티커와 번호, 나침반을 덮지 않는 곳 가운데 자기 점에서 가까운 곳을 찾는다
+const STICK = { dot: 31, num: 16, home: 38, each: 49, north: 48 };
+function placeStickers(dots, W, H) {
+  const hyp = Math.hypot, C = { x: W / 2, y: H / 2 }, N = { x: W - 26, y: 32 }, lack = (d, need) => Math.max(0, need - d) * 100;
+  const toLine = (p, a, b) => { // 선분까지 거리
+    const dx = b.x - a.x, dy = b.y - a.y, t = Math.min(1, Math.max(0, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1)));
+    return hyp(p.x - a.x - dx * t, p.y - a.y - dy * t);
+  };
+  const spots = dots.map(own => {
+    const all = [];
+    for (let x = 36; x <= W - 30; x += 7) for (let y = 36; y <= H - 30; y += 7) {
+      const s = { x, y };
+      s.cost = hyp(x - own.x, y - own.y) + lack(hyp(x - C.x, y - C.y), STICK.home) + lack(hyp(x - N.x, y - N.y), STICK.north);
+      for (const d of dots) { s.cost += lack(hyp(x - d.x, y - d.y), STICK.dot) + lack(hyp(x - 13 - d.x, y - 13 - d.y), STICK.num); if (toLine(s, C, d) < 23) s.cost += 25; if (d !== own && toLine(d, own, s) < 8) s.cost += 60; }
+      all.push(s);
+    }
+    return all.sort((a, b) => a.cost - b.cost).slice(0, 110);
+  });
+  let best = null, low = Infinity;
+  (function walk(i, got, cost) {
+    if (cost >= low) return;
+    if (i === spots.length) { best = got; low = cost; return; }
+    for (const s of spots[i]) {
+      if (cost + s.cost >= low) break;
+      walk(i + 1, [...got, s], cost + s.cost + got.reduce((n, g) => n + lack(hyp(g.x - s.x, g.y - s.y), STICK.each), 0));
+    }
+  })(0, [], 0);
+  return best;
+}
+/* 쪽. st: { pages: [[장소 번호]], at }. 본 곳은 쪽에 든 번호 전부다 */
+const seenIn = st => st.pages.flat();
+function fillPage(st, list, weather) { // 빈 자리만 다음 순위로 채워 지금 쪽의 카드를 돌려준다
+  const byId = new Map(list.map(p => [p.id, p])), page = st.pages[st.at] || [];
+  const slots = [0, 1, 2].map(i => byId.get(page[i])), keep = slots.filter(Boolean);
+  const more = keep.length < 3 ? pick(list, 3 - keep.length, weather, keep, seenIn(st)) : [];
+  const cards = slots.map(p => p || more.shift()).filter(Boolean);
+  st.pages[st.at] = cards.map(p => p.id);
+  return cards;
+}
+function nextPage(st, list, weather) { // 다음 쪽이 없으면 새로 만든다. 만들 곳이 없으면 false
+  if (st.at < st.pages.length - 1) { st.at++; return true; }
+  const more = pick(list, 3, weather, [], seenIn(st));
+  if (!more.length) return false;
+  if (st.pages[st.at] && st.pages[st.at].length) st.at++;
+  st.pages[st.at] = more.map(p => p.id);
+  return true;
+}
+function dropFar(st, isFar) { // 시간을 되돌리면 멀어진 곳을 쪽에서 걷어 낸다
+  if (!seenIn(st).some(isFar)) return;
+  st.pages = st.pages.map(g => g.filter(id => !isFar(id))).filter(g => g.length);
+  st.at = Math.max(0, Math.min(st.at, st.pages.length - 1));
+}
+const goodPages = st => !!st && Array.isArray(st.pages) && st.pages.every(g => Array.isArray(g) && g.every(i => typeof i === 'string')) && Number.isInteger(st.at) && st.at >= 0 && st.at <= st.pages.length;
+/* 가짜 장소. 전국을 0.1도 칸으로 나눠 칸마다 세 곳을 늘 같은 자리에 만든다. 2단계에서 실제 자료로 바꾼다. */
+function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 13; h = Math.imul(h, 1540483477); return (h ^ h >>> 15) >>> 0; }
+function fakePlaces(o) {
+  const list = [], ks = Object.keys(KINDS), y = Math.floor(o.lat * 10), x = Math.floor(o.lon * 10);
+  for (let i = y - 8; i <= y + 8; i++) for (let j = x - 10; j <= x + 10; j++) for (let n = 0; n < 3; n++) {
+    const id = 't' + i + '-' + j + '-' + n, r = k => hash(id + k) / 4294967296, kind = ks[Math.floor(r('k') * 8)];
+    const p = { id, kind, name: '시험용 ' + KINDS[kind].name + ' ' + (hash(id) % 900 + 100), lat: (i + r('y')) / 10, lon: (j + r('x')) / 10, test: true };
+    const c = r('c'); p.closed = c < .3 ? null : c < .85 ? [1] : c < .92 ? [0] : [];
+    if (kind === 'event') { const s = Math.floor(r('s') * 110); p.from = ymd(new Date(2026, 11, 1 + s)); p.to = ymd(new Date(2026, 11, 31 + s)); }
+    list.push(p);
+  }
+  return list;
+}
+/* 담은 곳. 장소 자료가 바뀌어도 보이게 장소의 값을 함께 둔다. 나중에 담은 것이 뒤에 온다 */
+const MAX_SAVED = 50;
+const savedItem = (p, day) => ({ id: p.id, name: p.name, kind: p.kind, io: p.io || KINDS[p.kind].io, lat: p.lat, lon: p.lon, ...(p.to ? { from: p.from, to: p.to } : {}), date: day, test: !!p.test, unsure: !p.closed }); // unsure는 쉬는 날을 모름
+function cleanSaved(raw) {
+  const day = /^\d{4}-\d\d-\d\d$/, seen = new Set();
+  return (Array.isArray(raw) ? raw : []).filter(v => isObj(v) && typeof v.id === 'string' && typeof v.name === 'string' && Object.hasOwn(KINDS, v.kind) && Number.isFinite(v.lat) && Number.isFinite(v.lon) && !seen.has(v.id) && seen.add(v.id))
+    .map(v => ({ ...savedItem({ ...v, io: v.io === 'in' || v.io === 'out' ? v.io : '', to: day.test(v.to) ? v.to : '', from: day.test(v.from) ? v.from : '' }, day.test(v.date) ? v.date : ''), test: v.test === true, unsure: v.unsure !== false }));
+}
+function savedView(item, places, origin, today) { // 자료에 있으면 자료의 값으로, 없으면 담을 때의 값으로 보인다
+  const now = places.find(p => p.id === item.id && !!p.test === item.test), p = now ? savedItem(now, item.date) : item;
+  return { ...p, min: minutes(km(origin, p)), over: !!p.to && p.to < today };
+}
+/* 보내는 글. 받은 글로 집을 짐작하지 못하게 출발지와 걸리는 시간은 넣지 않는다 */
+const MAX_SEND = 10;
+const placeUrl = p => `https://map.kakao.com/link/map/${p.lat.toFixed(5)},${p.lon.toFixed(5)}`; // 지도에서 그 자리를 보인다. 이름은 글에 있어 주소를 짧게 둔다
+const wayUrl = p => `https://map.kakao.com/link/to/${encodeURIComponent(p.name.replace(/[,/\s]+/g, ' ').trim())},${p.lat.toFixed(5)},${p.lon.toFixed(5)}`; // 이름의 쉼표와 빗금은 주소를 끊어 카카오맵 첫 화면이나 404가 나온다
+function letter(head, items) { // items: 장소와 덧붙일 말 note
+  const name = p => p.name.replace(/\s+/g, ' ').trim();
+  return (items.some(p => p.test) ? '시험용, 실제 장소 아님\n' : '') + head + '\n\n' + items.map((p, i) => `${i + 1}. ${name(p)} (${[p.io === 'in' ? '실내' : '야외', p.note].filter(Boolean).join(', ')})\n${placeUrl(p)}`).join('\n');
+}
+function dayLetter(cards, date, w) { // 그날의 카드. 날씨는 아는 값만 적는다
+  const t = parseDay(date), sky = w ? [w.rain === null ? '' : `비 확률 ${w.rain}퍼센트`, w.high === null ? '' : `최고 ${w.high}도`].filter(Boolean).join(', ') : '';
+  return letter(`${t.getMonth() + 1}월 ${t.getDate()}일 ${'일월화수목금토'[t.getDay()]}요일 나들이 후보` + (sky ? '\n' + sky : ''), cards.map(p => ({ ...p, note: p.closed ? '' : '휴무 확인 필요' })));
+}
+const sendable = views => views.filter(v => !v.over).slice(0, MAX_SEND).map(v => ({ ...v, note: v.unsure ? '휴무 확인 필요' : '' })); // 최근 것부터 온다
+const FAKE_WEATHER = { ok: { rain: 10, high: 18 }, rain: { rain: 80, high: 15 }, cold: { rain: 0, high: -2 }, hot: { rain: 10, high: 34 }, none: null };
+/* 저장 자료가 깨졌거나 예상 밖이면 쓸 수 있는 것만 남긴다 */
+function clean(raw) {
+  const s = raw && typeof raw === 'object' ? raw : {}, day = /^\d{4}-\d\d-\d\d$/, arr = v => Array.isArray(v) ? v : [];
+  const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+  const seen = v => Object.fromEntries(Object.entries(obj(v)).filter(([d, v]) => day.test(d) && Array.isArray(v)).map(([d, v]) => [d, v.filter(i => typeof i === 'string')]));
+  const ages = [...new Set(String(s.ages || ''))].filter(a => AGES[a]).sort().join(''), h = obj(s.here);
+  return {
+    day: day.test(s.day) ? s.day : '', // 고른 날짜. 지난 날짜면 화면을 그릴 때 첫 날짜로 돌아간다
+    limit: Number.isFinite(s.limit) ? Math.min(MAX_MIN, Math.max(20, Math.round(s.limit / 10) * 10)) : 40,
+    ages: ages || 'bc',
+    from: s.from === 'gps' || typeof s.from === 'string' && s.from ? s.from : '',
+    here: Number.isFinite(h.lat) && Number.isFinite(h.lon) && inKorea(h.lat, h.lon) ? { lat: round2(h.lat), lon: round2(h.lon) } : null,
+    wx: Object.keys(FAKE_WEATHER).includes(s.wx) ? s.wx : 'ok',
+    visits: arr(s.visits).filter(v => v && typeof v.id === 'string' && KINDS[v.kind] && day.test(v.date) && (v.rate === 'good' || v.rate === 'bad')),
+    removed: arr(s.removed).filter(v => v && typeof v.id === 'string'),
+    picks: obj(s.picks), extra: obj(s.extra),
+    shown: seen(s.shown), also: seen(s.also),
+    sky: s.sky === 'fake' ? 'fake' : 'real', // 시험용 가짜 날씨를 고른 때만 fake. 예전 자료의 wx는 고른 적이 없어도 ok라 따로 둔다
+    casts: cleanCasts(s.casts), saved: cleanSaved(s.saved),
+    judged: { from: String(obj(s.judged).from || ''), days: Object.fromEntries(Object.entries(obj(obj(s.judged).days)).filter(([d, v]) => day.test(d) && (v === null || typeof v === 'string'))) }
+  };
+}
+</script>
+
+<script>
+'use strict';
+const REGIONS = [ // 1단계용 어림 좌표. 2단계에서 전국 표로 바꾼다
+  ['서울 종로구', 37.57, 126.98], ['서울 송파구', 37.51, 127.11], ['인천 연수구', 37.41, 126.68], ['경기 수원시 영통구', 37.26, 127.05],
+  ['경기 고양시 일산동구', 37.66, 126.78], ['강원 춘천시', 37.88, 127.73], ['세종', 36.48, 127.29], ['대전 유성구', 36.36, 127.36],
+  ['전북 전주시 완산구', 35.81, 127.12], ['광주 서구', 35.15, 126.89], ['대구 수성구', 35.86, 128.63], ['울산 남구', 35.54, 129.33],
+  ['부산 해운대구', 35.16, 129.16], ['제주 제주시', 33.5, 126.53]];
+const KEY = 'nadri.v1', $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+let S, origin = null, before = null, places = [], date = weekend(new Date())[0], asking = '', undo = null, dry = 0, tap = { t: -1e4, done: -1e4, x: 0, y: 0 }, locating = 0;
+try { S = clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { S = clean(null); }
+if (S.day) date = S.day;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 저장이 막혀도 이번 화면은 그대로 쓴다 */ } }
+
+/* 실제 예보 받기. sky는 지금 화면에 쓰는 예보, asks는 자리마다 받는 중인 요청이다 */
+const WAIT = 4000, GIVE_UP = 10000;
+let sky = { cell: '', cast: null, wait: false }, asks = {}, skyNote = '', skyLater = false; // skyLater는 설정을 닫을 때 날씨를 볼 일이 있음
+// S.judged는 이 출발지에서 날짜마다 앞서 화면에 쓴 날씨 판정이다. 다시 열었을 때도 바뀐 것을 알도록 저장한다
+const covering = () => $('set').open || $('saved').open;
+const HERE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname); // 가짜 날씨는 만드는 PC에서 시험할 때만 고른다
+const real = () => !HERE || S.sky === 'real';
+const weatherOf = d => real() ? sky.cast && sky.cast.days[d] || null : FAKE_WEATHER[S.wx];
+const judge = () => { const from = origin.lat + ',' + origin.lon; if (S.judged.from !== from) S.judged = { from, days: {} }; return S.judged.days; };
+const old = e => { const t = Date.now() - e.at; return t < 0 || t >= USABLE; };
+const sort = bad => bad === null ? '?' : bad ? 'in' : 'all'; // 고르는 방법이 갈리는 세 갈래
+function take(cast) { // 되돌리기나 물음이 떠 있을 때 카드가 바뀔 예보면 그것이 끝날 때까지 미룬다
+  const was = judge()[date], hold = (undo || asking) && !sky.wait && was !== undefined && sort(was) !== sort(badWeather(cast.days[date]));
+  if (hold) sky.next = cast; else { sky.cast = cast; sky.next = null; }
+}
+function checkSky(press) { // 열 때, 돌아왔을 때, 출발지를 바꿨을 때, 다시 확인(press)을 눌렀을 때만 부른다
+  if (!origin || !real()) { sky = { cell: '', cast: null, wait: false }; return; }
+  const cell = cellOf(origin), now = Date.now(), cast = (S.casts = keepCasts(S.casts, now))[cell] || null;
+  if (sky.cell !== cell || sky.cast && !cast) sky = { cell, cast: null, wait: !cast };
+  if (cast) { take(cast); sky.wait = false; }
+  if (cast && now - cast.at < FRESH && !(press && !cast.days[date])) return;
+  if (asks[cell]) { asks[cell].want = true; if (sky.wait) giveUpWaiting(cell); return; }
+  const ask = asks[cell] = { want: true }, stop = new AbortController(), timer = setTimeout(() => stop.abort(), GIVE_UP);
+  if (sky.wait) giveUpWaiting(cell);
+  fetch(castUrl(cell), { signal: stop.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null).then(raw => readCast(raw, Date.now())).catch(() => null)
+    .then(got => {
+      clearTimeout(timer); delete asks[cell];
+      if (got) { S.casts = keepCasts({ ...S.casts, [cell]: got }, Date.now()); save(); }
+      if (sky.cell !== cell || !origin) return;
+      if (ask.want) { if (got) take(got); sky.wait = false; } // 기다리기를 그만둔 뒤에 온 답은 저장만 하고 단추만 되돌린다
+      showSky();
+    });
+}
+function giveUpWaiting(cell) {
+  const mine = sky;
+  setTimeout(() => { if (sky !== mine || !mine.wait) return; mine.wait = false; if (asks[cell]) asks[cell].want = false; showSky(); }, WAIT);
+}
+function showSky() { // 고를 까닭이 그대로면 카드는 두고 날씨 글자만 고친다
+  if (!origin || covering()) return;
+  if (!sky.wait && judge()[date] === badWeather(weatherOf(date)) && $('cards').children.length) drawSky(ctx()); else render();
+}
+function drawSky(c) {
+  const w = c.weather, wide = c.limit > S.limit, busy = real() && !!asks[sky.cell], held = document.activeElement && document.activeElement.dataset.act === 'sky';
+  const rain = w && (w.rain === null ? '비 확률 모름' : `비 확률 ${w.rain}퍼센트`), high = w && (w.high === null ? '최고기온 모름' : `최고 ${w.high}도`);
+  $('cond').innerHTML = `<p>${esc(origin.name)} 출발, ${wide ? `<b>이날만 ${c.limit}분</b>` : `차로 ${c.limit}분`}까지\n${sky.wait ? '날씨를 확인하는 중' : w ? `${rain}, ${high}` : '날씨 확인 못 함'}, <span class="nb">아이 ${c.ages === 'abc' ? '0~9세' : [...c.ages].map(a => AGES[a]).join('·')}</span></p>` + (wide && !sky.wait ? `<button class="plain" type="button" data-act="shrink">${S.limit}분으로\n되돌리기</button>` : '');
+  const late = w && real() && !busy && Date.now() - sky.cast.at >= FRESH ? castTime(sky.cast.at, Date.now()) + ', ' : '';
+  $('sky').innerHTML = !real() || sky.wait ? '' : w ? `<span>${late}비 확률은 하루 최고값, 날씨 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span>`
+    : `<button class="plain" type="button" data-act="sky"${busy ? ' aria-disabled="true"' : ''}>${busy ? '확인하는 중' : '날씨 다시 확인'}</button>`;
+  $('sky').hidden = !$('sky').innerHTML;
+  if (held) { const b = $('sky').querySelector('button') || document.querySelector('#days [aria-pressed=true]'); if (b) b.focus({ preventScroll: true }); }
+}
+const icon = io => io === 'in'
+  ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10 10 2l9 8h-3v8H4v-8z" fill="currentColor"/></svg>실내'
+  : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 3 9h3l-4 5h7v5h2v-5h7l-4-5h3z" fill="currentColor"/></svg>야외';
+const dayName = d => { const t = parseDay(d); return (d === ymd(new Date()) ? '오늘 ' : '') + (t.getMonth() + 1) + '월 ' + t.getDate() + '일 ' + '일월화수목금토'[t.getDay()]; };
+
+const backDay = d => { const t = parseDay(d); t.setDate(t.getDate() + REVISIT_DAYS); return (t.getMonth() + 1) + '월 ' + t.getDate() + '일'; };
+
+function ctx() {
+  const c = { origin, date, limit: Math.min(MAX_MIN, S.limit + (S.extra[date] || 0)), ages: S.ages, weather: weatherOf(date), visits: S.visits, removed: S.removed, shown: S.shown, also: S.also };
+  return { ...c, last: lastKinds(places, c) };
+}
+function current() {
+  const c = ctx(), list = ranked(places, c), bad = badWeather(c.weather);
+  const key = [date, origin.lat, origin.lon, S.limit, c.ages, sort(bad)].join('|');
+  if (!goodPages(S.picks[key])) S.picks[key] = { pages: [], at: 0 };
+  const far = new Set(places.filter(p => minutes(km(origin, p)) > c.limit).map(p => p.id));
+  dropFar(S.picks[key], id => far.has(id));
+  return { c, list, st: S.picks[key] };
+}
+/* 종류마다 스티커 그림 하나. 48칸 안에 그린다 */
+const ART = {
+  park: ['#cfe0a4', '<path d="M24 8c-8 0-13 6-12 13 1 6 6 9 12 9s11-3 12-9C37 14 32 8 24 8z" fill="#3f7d4c"/><path d="M22 22h4v18h-4z" fill="#7a4f2a"/><path d="M6 40h36" stroke="#1d4633" stroke-width="3" stroke-linecap="round"/><circle cx="19" cy="17" r="2.2" fill="#ee8433"/><circle cx="28" cy="21" r="2.2" fill="#ee8433"/>'],
+  zoo: ['#f6d98a', '<path d="M24 7l5 4 6-1 1 6 5 4-3 5 2 6-6 2-3 5-7-2-7 2-3-5-6-2 2-6-3-5 5-4 1-6 6 1z" fill="#b8642a"/><circle cx="24" cy="24" r="10.5" fill="#fbe7b2"/><circle cx="20" cy="22" r="1.8" fill="#1d4633"/><circle cx="28" cy="22" r="1.8" fill="#1d4633"/><path d="M22 26h4l-2 2.5z" fill="#1d4633"/><path d="M20 29q2 2.500 4 0 2 2.500 4 0" fill="none" stroke="#1d4633" stroke-width="1.5" stroke-linecap="round"/>'],
+  aqua: ['#aed8dc', '<path d="M7 24c6-11 20-11 26 0-6 11-20 11-26 0z" fill="#ee8433"/><path d="M31 24l10-8v16z" fill="#c9611c"/><path d="M20 16.5q4 7.500 0 15" stroke="#fdf9ec" stroke-width="3" fill="none"/><circle cx="14" cy="22" r="2" fill="#1d4633"/><circle cx="12" cy="11" r="2" fill="#fdf9ec"/><circle cx="17" cy="7" r="1.5" fill="#fdf9ec"/>'],
+  kids: ['#f3c4b0', '<path d="M8 25h15v15H8z" fill="#3f7d4c"/><path d="M25 25h15v15H25z" fill="#ee8433"/><path d="M16.5 8h15v15h-15z" fill="#2f7f8c"/><circle cx="15.5" cy="32.5" r="4" fill="#fdf9ec"/><path d="M32.500 28l4.5 8h-9z" fill="#fdf9ec"/><path d="M20.500 12h7v7h-7z" fill="#fdf9ec"/>'],
+  craft: ['#e9d3b0', '<path d="M22 9C12 9 6 16 6 24s6 15 14 15c4 0 4-3 3-5-1-3 1-5 4-5h5c5 0 7-3 7-7 0-8-8-13-17-13z" fill="#fdf9ec" stroke="#1d4633" stroke-width="2"/><circle cx="14" cy="21" r="3" fill="#b63d2e"/><circle cx="21" cy="15" r="3" fill="#ee8433"/><circle cx="30" cy="17" r="3" fill="#2f7f8c"/><circle cx="14" cy="30" r="3" fill="#3f7d4c"/><path d="M42 24L30 42" stroke="#7a4f2a" stroke-width="4" stroke-linecap="round"/>'],
+  museum: ['#c4cfe0', '<path d="M20 32h8l-4 11z" fill="#ee8433"/><path d="M24 5c7 6 9 14 7 25H17C15 19 17 11 24 5z" fill="#fdf9ec" stroke="#1d4633" stroke-width="2"/><path d="M17 22l-7 8v6l8-5zM31 22l7 8v6l-8-5z" fill="#b63d2e"/><circle cx="24" cy="18" r="4" fill="#2f7f8c"/>'],
+  play: ['#f4d3dc', '<path d="M24 22L14 42M24 22l10 20M11 42h26" stroke="#1d4633" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="21" r="13" fill="none" stroke="#b63d2e" stroke-width="3"/><path d="M24 8v26M11 21h26M15 12l18 18M33 12L15 30" stroke="#b63d2e" stroke-width="1.5"/><g fill="#ee8433"><circle cx="24" cy="8" r="3.5"/><circle cx="37" cy="21" r="3.5"/><circle cx="11" cy="21" r="3.5"/></g><g fill="#2f7f8c"><circle cx="33" cy="12" r="3.5"/><circle cx="15" cy="12" r="3.5"/><circle cx="33" cy="30" r="3.5"/><circle cx="15" cy="30" r="3.5"/></g>'],
+  event: ['#fbe3a1', '<path d="M9 42V10M39 42V10" stroke="#7a4f2a" stroke-width="3" stroke-linecap="round"/><path d="M9 11q15 9 30 0" stroke="#1d4633" stroke-width="2" fill="none"/><path d="M11 12l7 2.500-5 7z" fill="#b63d2e"/><path d="M20 15h8l-4 8z" fill="#3f7d4c"/><path d="M30 14.5l7-2.500-2 9.500z" fill="#2f7f8c"/><path d="M15 41v-9h18v9z" fill="#ee8433"/><path d="M13 32l4-6h14l4 6z" fill="#fdf9ec" stroke="#1d4633" stroke-width="1.5"/>']
+};
+const sticker = (kind, tilt = 0) => `<g transform="rotate(${tilt} 24 24)"><circle cx="25" cy="26" r="29" fill="#cdbf97" opacity=".55"/><circle cx="24" cy="24" r="28" fill="#fff"/><circle cx="24" cy="24" r="25" fill="${ART[kind][0]}"/><g transform="translate(24 24) scale(.8) translate(-24 -24)">${ART[kind][1]}</g></g>`;
+const badge = (kind, n) => `<svg class="pic" viewBox="-6 -6 62 62" aria-hidden="true">${sticker(kind, [-6, 4, -3][n - 1])}<circle cx="5" cy="5" r="10" fill="#1d4633" stroke="#fff" stroke-width="2"/><text x="5" y="10" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${n}</text></svg>`;
+/* 종이 지도 바탕. 테두리 눈금, 접힌 자국, 풀 무늬만 넣는다. 실제 강이나 길로 읽힐 그림은 넣지 않는다 */
+function paper(W, H) {
+  let g = `<rect width="${W}" height="${H}" fill="#dfe5c1"/>`;
+  for (let y = 24, n = 0; y < H - 8; y += 22, n++) for (let x = n % 2 ? 42 : 22; x < W - 10; x += 40) g += `<path d="M${x - 4} ${y - 3}l2 5M${x} ${y - 5}v7M${x + 4} ${y - 3}l-2 5" stroke="#c3cf9b" stroke-width="1.5" stroke-linecap="round"/>`;
+  for (let i = 1; i < 4; i++) g += `<rect x="${W / 4 * i - (i % 2 ? 14 : 0)}" width="14" height="${H}" fill="${i % 2 ? '#8a945c' : '#fff'}" opacity=".16"/><path d="M${W / 4 * i} 0V${H}" stroke="#fdf9ec" stroke-width="1.5"/>`;
+  return g + `<path d="M0 ${H / 2}H${W}" stroke="#fdf9ec" stroke-width="1.5"/>`;
+}
+const frame = (W, H) => `<rect x="3" y="3" width="${W - 6}" height="${H - 6}" fill="none" stroke="#fdf9ec" stroke-width="6"/><rect x="3" y="3" width="${W - 6}" height="${H - 6}" fill="none" stroke="#1d4633" stroke-width="3" stroke-dasharray="18 18"/><rect x="6.5" y="6.5" width="${W - 13}" height="${H - 13}" fill="none" stroke="#1d4633"/>`;
+function drawMap(cards) {
+  const W = 360, H = 184, cx = W / 2, cy = H / 2, R = 80, cos = Math.cos(origin.lat * Math.PI / 180), f = v => v.toFixed(1);
+  const T = Math.max(20, Math.ceil(Math.max(...cards.map(shownMin)) / 10) * 10), half = Math.round(T / 20) * 10, k = R / reach(T);
+  // 방향은 실제대로, 거리는 카드에 적힌 어림 시간대로 찍어 시간 고리와 맞춘다. 아주 가까운 곳은 출발지를 덮지 않게 조금 띄운다
+  const dots = cards.map(p => { const a = Math.atan2(origin.lat - p.lat, (p.lon - origin.lon) * cos), r = Math.max(16, reach(shownMin(p)) * k); return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r }; }), spots = placeStickers(dots, W, H);
+  const at = cards.map((p, i) => ({ p, n: i + 1, tx: dots[i].x, ty: dots[i].y, x: spots[i].x, y: spots[i].y }));
+  const circle = m => `<circle cx="${cx}" cy="${cy}" r="${f(reach(m) * k)}" class="ring" fill="#fdf9ec" fill-opacity=".45" stroke="#7d8f62" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  // 시간 글자는 고리 위에서 선, 점, 스티커, 출발지와 가장 덜 부딪히는 쪽에 둔다
+  const along = (a, b) => Array.from({ length: 21 }, (_, i) => ({ x: a.x + (b.x - a.x) * i / 20, y: a.y + (b.y - a.y) * i / 20, r: 3 }));
+  const block = [{ x: cx, y: cy, r: 10 }, { x: W - 26, y: 32, r: 15 }, ...at.flatMap(a => { const d = { x: a.tx, y: a.ty }; return [{ ...d, r: 7 }, { x: a.x, y: a.y, r: 20 }, { x: a.x - 13, y: a.y - 13, r: 9 }, ...along({ x: cx, y: cy }, d), ...along(d, a)]; })];
+  const used = [], label = m => {
+    const r0 = reach(m) * k, gap = (s, q, w, h) => Math.hypot(Math.max(0, Math.abs(q.x - s.x) - w), Math.max(0, Math.abs(q.y - s.y) - h));
+    const room = s => Math.min(12, ...block.map(q => gap(s, q, 18, 9) - q.r), ...used.map(u => gap(s, u, 36, 18) - 2));
+    const s = [0, 6, -6].flatMap(off => Array.from({ length: 72 }, (_, i) => ({ x: cx + Math.cos(i * Math.PI / 36) * (r0 + off), y: cy + Math.sin(i * Math.PI / 36) * (r0 + off) }))).filter(s => s.y > 18 && s.y < H - 18).sort((a, b) => room(b) - room(a))[0];
+    used.push(s);
+    return `<g class="min" transform="translate(${f(s.x)} ${f(s.y)})"><rect x="-18" y="-9" width="36" height="18" rx="4" fill="#fdf9ec"/><text y="4.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4633">${m}분</text></g>`;
+  };
+  const rings = [T, half];
+  return `<svg class="map" viewBox="0 0 ${W} ${H}" role="group" aria-label="출발지에서 본 방향과 어림 시간 약도. 위쪽이 북쪽">
+${paper(W, H)}${rings.map(circle).join('')}${rings.map(label).join('')}
+${at.map(a => `<path class="way" data-for="${a.p.id}" d="M${cx} ${cy}L${f(a.tx)} ${f(a.ty)}" stroke="#1d4633" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/><path class="way" data-for="${a.p.id}" d="M${f(a.tx)} ${f(a.ty)}L${f(a.x)} ${f(a.y)}" stroke="#1d4633" stroke-width="1.5"/>`).join('')}
+<circle cx="${cx}" cy="${cy}" r="8" fill="#ee8433" stroke="#1d4633" stroke-width="3"/>
+${at.map(a => `<g class="mark" data-id="${a.p.id}" data-act="jump" role="button" tabindex="0" aria-label="${a.n}번 ${esc(a.p.name)} 카드로 가기"><circle cx="${f(a.x)}" cy="${f(a.y)}" r="23" fill="transparent"/><svg x="${f(a.x - 21)}" y="${f(a.y - 21)}" width="42" height="42" viewBox="-6 -6 62 62" overflow="visible">${sticker(a.p.kind)}<circle cx="5" cy="5" r="12" fill="#1d4633" stroke="#fff" stroke-width="2"/><text x="5" y="11" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${a.n}</text></svg></g>`).join('')}
+${at.map(a => `<circle class="dot" data-for="${a.p.id}" cx="${f(a.tx)}" cy="${f(a.ty)}" r="4.5" fill="#1d4633" stroke="#fff" stroke-width="1.5"/>`).join('')}
+${frame(W, H)}<g transform="translate(${W - 26} 32)"><circle r="14" fill="#fdf9ec" stroke="#1d4633" stroke-width="1.5"/><path d="M0-12L4-3H-4z" fill="#b63d2e"/><text y="9" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4633">북</text></g></svg>`;
+}
+const RATE_ASK = '어땠나요? 좋았으면 60일 동안, 별로였으면 계속 안 나옵니다.';
+const RATE = '<button type="button" class="fill" data-act="good">좋았어요</button><button type="button" class="fill" data-act="bad">별로였어요</button><button type="button" class="weak" data-act="cancel">취소</button>';
+const wayTo = p => `<a class="fill" data-act="go" target="_blank" rel="noopener" href="${wayUrl(p)}">길찾기</a>`;
+const isSaved = id => S.saved.some(v => v.id === id);
+const saveButton = id => `<button type="button" class="save" data-act="save" data-id="${esc(id)}" aria-pressed="${isSaved(id)}"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M3 2h14v19l-7-5-7 5z"/></svg>${isSaved(id) ? '담음' : '담기'}</button>`;
+function drawCount() { $('openSaved').hidden = !origin; $('openSaved').textContent = S.saved.length ? '담은 곳 ' + S.saved.length : '담은 곳'; }
+function unsave(id) { // 담은 곳에서 빼고, 있던 자리로 되돌리는 함수를 준다
+  const i = S.saved.findIndex(v => v.id === id), item = S.saved[i], older = S.saved.slice(0, Math.max(0, i)).map(v => v.id);
+  if (item) S.saved.splice(i, 1);
+  return () => { if (item && !isSaved(id)) S.saved.splice(S.saved.findLastIndex(v => older.includes(v.id)) + 1, 0, item); }; // 그사이 50곳을 채웠어도 되돌린 것은 잃지 않게 넣는다
+}
+/* 담은 곳 창. asked는 다녀왔어요를 물은 줄, gone은 방금 사라진 줄이 있던 자리와 되돌리는 법 */
+let shelf = { asked: '', gone: null };
+function drawSaved() {
+  drawCount();
+  const views = savedViews(), live = views.filter(v => !v.over).length, rows = views.map(p => {
+    const ask = shelf.asked === p.id;
+    return `<li class="place"><svg class="pic" viewBox="-6 -6 62 62" aria-hidden="true">${sticker(p.kind, 0)}</svg><div><h2 tabindex="-1">${esc(p.name)}</h2>
+<p class="facts"><span>차로 ${p.min > MAX_MIN ? '2시간 넘게' : `약 ${shownMin(p)}분`}</span><span>${icon(p.io)}</span>${p.over ? '<span class="shut">끝난 행사</span>' : p.unsure ? '<span class="shut">휴무 확인 필요</span>' : ''}</p>
+<p class="why">${ask ? RATE_ASK : KINDS[p.kind].name}</p></div><div class="acts" data-id="${esc(p.id)}">${ask ? RATE : wayTo(p) + '<button type="button" class="weak" data-act="unsave">풀기</button><button type="button" class="weak" data-act="went">다녀왔어요</button>'}</div></li>`;
+  });
+  if (shelf.gone) rows.splice(shelf.gone.at, 0, `<li class="strip"><span><b>${esc(shelf.gone.name)}</b> ${esc(shelf.gone.msg)}</span><button type="button" data-act="undo">되돌리기</button></li>`);
+  $('kept').innerHTML = rows.join('') + (S.saved.length ? '' : '<li class="note">카드의 담기를 누르면 여기에 모입니다.</li>');
+  $('sendSaved').hidden = !live; $('sendTen').hidden = live <= MAX_SEND; $('sendSaved').lastElementChild.textContent = '';
+  save();
+}
+async function send(text, box) { // 공유 창, 없으면 복사, 그것도 막히면 글을 보인다
+  box.textContent = '';
+  if (navigator.share) try { return await navigator.share({ text }); } catch (e) { if (e.name === 'AbortError' || e.name === 'InvalidStateError') return; } // 그냥 닫았거나 이미 열려 있음
+  try { await navigator.clipboard.writeText(text); box.innerHTML = '<p>복사했습니다. 대화창에 붙여 넣으세요.</p>'; }
+  catch (e) { box.innerHTML = '<p>복사가 막혀 있습니다. 아래 글을 길게 눌러 복사하세요.</p><textarea readonly aria-label="보낼 글"></textarea>'; box.lastChild.value = text; }
+}
+const savedViews = () => S.saved.map(v => savedView(v, places, origin, ymd(new Date()))).reverse();
+function render() {
+  $('start').hidden = !!origin; $('result').hidden = !origin;
+  $('test').textContent = real() ? '시험판입니다. 장소는 가짜, 날씨는 실제 예보입니다.' : '시험판입니다. 장소와 날씨는 모두 가짜입니다.';
+  $('peel').textContent = ''; drawCount();
+  if (!origin) return;
+  const days = weekend(new Date());
+  if (!days.includes(date)) date = days[0];
+  $('days').innerHTML = days.map(d => `<button type="button" data-day="${d}" aria-pressed="${d === date}">${dayName(d)}</button>`).join('');
+  if (real() && sky.cast && old(sky.cast)) checkSky(); // 켜 둔 채 12시간이 지남
+  if (sky.next && !undo && !asking) { sky.cast = sky.next; sky.next = null; }
+  $('blank').hidden = !sky.wait;
+  if (sky.wait) { // 날씨가 오기 전에 뽑으면 온 뒤에 카드가 바뀐다
+    drawSky(ctx());
+    for (const id of ['how', 'skyMsg', 'map', 'cards', 'notice']) $(id).textContent = '';
+    for (const id of ['nth', 'rule', 'more', 'moreTop', 'back', 'skyMsg', 'send']) $(id).hidden = true;
+    return;
+  }
+  const bad = badWeather(weatherOf(date)), judged = judge(), was = judged[date];
+  if (was !== undefined && sort(was) !== sort(bad)) { // 고르는 방법이 바뀌면 앞서 보인 곳을 적어 두고 새 첫 쪽에서 시작한다
+    calm(); S.also[date] = [...new Set([...(S.also[date] || []), ...(S.shown[date] || [])])];
+    if (bad !== null) skyNote = was === null ? '날씨를 확인해 다시 골랐습니다.' : '예보가 바뀌어 다시 골랐습니다.';
+    current().st.at = 0;
+  }
+  judged[date] = bad;
+  $('skyMsg').textContent = skyNote; $('skyMsg').hidden = !skyNote;
+  const { c, list, st } = current(), w = c.weather, cards = fillPage(st, list, w), seen = seenIn(st);
+  if (st.pages[0] && st.pages[0].length) S.shown[date] = [...st.pages[0]];
+  const more = st.at < st.pages.length - 1 || list.some(p => !seen.includes(p.id));
+  drawSky(c);
+  $('how').textContent = cards.length ? summary(cards, c, list) : '';
+  $('nth').hidden = !cards.length || !st.at; $('nth').textContent = `${nthName(st.at + 1)} 세 곳입니다.`;
+  $('map').innerHTML = cards.length ? drawMap(cards) : '';
+  const strip = undo ? `<div id="toast" role="status"><span><b>${esc(undo.name)}</b> ${esc(undo.msg)}</span><button type="button" data-act="undo">되돌리기</button></div>` : '';
+  $('cards').innerHTML = cards.map((p, i) => `${undo && undo.slot === i ? strip : ''}<article class="place">${badge(p.kind, i + 1)}<div>${saveButton(p.id)}
+<h2 tabindex="-1">${esc(p.name)}</h2>
+<p class="facts"><span>차로 약 ${shownMin(p)}분</span><span>${icon(p.io)}</span>${p.closed ? '' : '<span class="shut">휴무 확인 필요</span>'}</p>
+<p class="why">${asking === p.id ? RATE_ASK : reason(p, cards, list, c).map((t, i, all) => `<span>${esc(t)}${i < all.length - 1 ? ',' : ''}</span>`).join(' ')}</p></div>
+<div class="acts" data-id="${p.id}">${asking === p.id
+    ? RATE
+    : `${wayTo(p)}<button type="button" class="weak" data-act="remove">빼기</button><button type="button" class="weak" data-act="went">다녀왔어요</button>`}</div></article>`).join('') + (undo && undo.slot >= cards.length ? strip : '');
+  let n = '';
+  const any = cards.length || list.length || ranked(places, { ...c, visits: [], removed: [] }).length;
+  const why = !any ? '조건에 맞는 곳이 없습니다.' : !list.length ? '맞는 곳을 모두 빼거나 다녀온 곳으로 적었습니다. 설정에서 되돌릴 수 있습니다.'
+    : !cards.length ? '여기 있던 곳은 모두 빼거나 다녀온 곳으로 적었습니다.' + (st.at ? ' 앞의 세 곳은 그대로 있습니다.' : '') : '조건에 맞는 곳은 여기까지입니다.';
+  const only = more && bad && cards.length > 1 && st.at === st.pages.length - 1 && c.limit < MAX_MIN && cards.every(p => p.io === 'in' && p.kind === cards[0].kind); // 궂은 날 한 종류만 남음. 늘렸을 때 바로 다음 쪽에 다른 종류가 나올 때만 권한다
+  if (only && pick(ranked(places, { ...c, limit: Math.min(MAX_MIN, c.limit + 30) }), 3, w, [], seen).some(p => p.io === 'in' && p.kind !== cards[0].kind)) n = `<div class="note"><p>이번에는 모두 ${KINDS[cards[0].kind].name}입니다. 더 멀리 보면 다른 종류의 실내도 있습니다.</p><button class="plain" type="button" data-act="extend">이날만 ${Math.min(30, MAX_MIN - c.limit)}분 더 멀리 보기</button></div>`;
+  if (more && !cards.length) n = `<div class="note"><p>${why}</p></div>`;
+  if (!more) {
+    n = `<div class="note">${dry ? `<p>${dry}분까지 늘려도 새로 나온 곳이 없습니다.</p>` : ''}<p>${why}</p>`;
+    n += c.limit < MAX_MIN ? `<button class="plain" type="button" data-act="extend">이날만 ${Math.min(30, MAX_MIN - c.limit)}분 더 멀리 보기</button>`
+      : '<p>이동 시간이 이미 가장 긴 120분입니다.</p>';
+    n += '</div>';
+  }
+  $('notice').innerHTML = n;
+  $('send').hidden = !cards.length; $('send').firstChild.textContent = ['', '이 한 곳', '이 두 곳', '이 세 곳'][cards.length] + ' 보내기'; $('send').lastChild.textContent = '';
+  $('rule').hidden = !cards.length; $('more').hidden = $('moreTop').hidden = !more; $('back').hidden = !st.at;
+  save();
+}
+/* 움직임. 상태와 화면은 change가 바로 바꾸고, 그 위에 옛 카드를 잠깐 얹어 떼어 내는 모양만 보인다. 도중에 다시 그리면 그냥 사라진다 */
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const PEEL = { // 옛 카드가 떨어지는 모양
+  next: ['0 50%', [{ transform: 'perspective(900px)' }, { transform: 'perspective(900px) rotateY(-88deg)' }]],
+  back: ['100% 50%', [{ transform: 'perspective(900px)' }, { transform: 'perspective(900px) rotateY(88deg)' }]],
+  off: ['0 0', [{ transform: 'perspective(700px)' }, { transform: 'perspective(700px) rotate3d(1,-1,0,32deg)', offset: .45 }, { transform: 'perspective(700px) translate(-105%,-24px) rotate3d(1,-1,0,40deg) rotate(-12deg)' }]]
+};
+const SLAP = [{ transform: 'scale(1.7) rotate(-16deg)', opacity: 0 }, { transform: 'scale(.9) rotate(3deg)', opacity: 1, offset: .65 }, { transform: 'none', opacity: 1 }];
+let covered = { until: 0, ids: [] }; // 옛 카드에 가려 아직 안 보이는 카드. 보일 때까지 누르지 못한다
+function move(mode, change, stamp) { // mode: next, back 쪽 넘김, off 떼기, on 되돌려 붙이기
+  const look = () => { const top = $('cards').getBoundingClientRect().top; return new Map([...document.querySelectorAll('#cards .place')].map((el, i) => { const r = el.getBoundingClientRect(); return [el.querySelector('.acts').dataset.id, { el, i, top: r.top, gap: r.top - top, w: r.width, h: r.height }]; })); };
+  const was = look(); change(); covered.until = 0;
+  if (still.matches) return;
+  const now = look(), page = mode === 'next' || mode === 'back', box = $('peel').getBoundingClientRect(), cards = $('cards').getBoundingClientRect();
+  const hold = stamp ? 380 : 0, out = page ? 260 : 300, came = [...now].filter(([id]) => !was.has(id));
+  if (mode !== 'on') for (const [id, o] of was) if (!now.has(id)) {
+    const g = o.el.cloneNode(true), late = hold + (page ? o.i * 50 : 0);
+    const next = [...now.values()][o.i], top = page ? cards.top + o.gap : next ? next.top : o.top; // 알림이 끼면 그 아래로 내려 이름과 도장이 보이게 한다
+    g.className = 'ghost'; g.querySelectorAll('*').forEach(x => { x.removeAttribute('data-act'); x.removeAttribute('data-id'); });
+    g.style.cssText = `left:${cards.left - box.left}px;top:${top - box.top}px;width:${o.w}px;height:${o.h}px;transform-origin:${PEEL[mode][0]}`;
+    if (stamp) {
+      g.insertAdjacentHTML('beforeend', `<b class="stamp${stamp === 'bad' ? ' bad' : ''}">${stamp === 'bad' ? '별로' : '좋았음'}</b>`);
+      g.lastChild.animate([{ transform: 'scale(2.2) rotate(-4deg)', opacity: 0 }, { transform: 'scale(.92) rotate(-14deg)', opacity: 1, offset: .7 }, { transform: 'rotate(-14deg)', opacity: 1 }], { duration: 200, easing: 'ease-in' });
+    }
+    $('peel').append(g);
+    g.animate(PEEL[mode][1], { duration: out, delay: late, easing: 'ease-in', fill: 'both' }).onfinish = () => g.remove();
+    if (!page) g.animate([{ transform: `translateY(${o.top - top}px)` }, { transform: 'translateY(0)' }], { duration: 160, easing: 'ease-out', composite: 'add' });
+    covered.until = Math.max(covered.until, performance.now() + late + out);
+  }
+  const under = [...was.values()].filter(o => !now.has(o.el.querySelector('.acts').dataset.id)).map(o => o.i);
+  covered.ids = [...now].filter(([id, n]) => !was.has(id) || under.includes(n.i)).map(([id]) => id);
+  for (const [id, n] of now) if (was.has(id)) { // 남은 카드는 있던 자리에서 미끄러진다
+    const d = was.get(id).top - n.top;
+    if (!page && d) n.el.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 220, easing: 'ease-out' });
+  }
+  for (const [id, n] of came) { // 새 카드는 스티커를 하나씩 붙인다
+    const wait = (mode === 'on' ? 60 : hold + out * .6) + (page ? n.i * 90 : 0), slap = { duration: 260, delay: wait, easing: 'ease-out', fill: 'backwards' };
+    if (mode === 'on') n.el.animate([{ transform: 'translate(-60%,-12px) rotate(-8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'ease-out' });
+    n.el.querySelector('.pic').animate(SLAP, slap);
+    const mark = [...document.querySelectorAll('.mark')].find(g => g.dataset.id === id);
+    if (mark) mark.animate(SLAP, slap);
+    document.querySelectorAll('#map [data-for]').forEach(x => { if (x.dataset.for === id) x.animate([{ opacity: 0 }, { opacity: 1 }], slap); }); // 선과 점은 스티커와 함께 나온다
+  }
+}
+function calm() { asking = ''; undo = null; dry = 0; skyNote = ''; } // 다른 일을 시작하면 묻던 것과 알림을 거둔다
+function forget(kind, item) { S[kind] = S[kind].filter(v => v !== item); render(); }
+function turned(mode, more, stay) { // 쪽이 바뀌면 위로 올려 첫 카드부터 읽게 한다. stay면 단추가 손가락 밑에 남게 그대로 둔다
+  move(mode, () => { calm(); if (more) more(); render(); toTop(stay); });
+}
+function toTop(stay) {
+  const h = document.querySelector('#cards h2'); if (h) h.focus({ preventScroll: true });
+  if (!stay) $('days').scrollIntoView({ block: 'start' });
+}
+function setOrigin(name, lat, lon, from) {
+  before = null; origin = { name, lat: round2(lat), lon: round2(lon) }; places = fakePlaces(origin); S.from = from; calm(); checkSky(); render(); save();
+}
+function showStart(msg) { locating++; before = origin || before; origin = null; $('keep').hidden = !before; drawAges(); if (msg) $('startMsg').textContent = msg; $('gps').disabled = false; $('gps').textContent = '내 위치로 찾기'; $('region').value = ''; render(); }
+function locate() {
+  const my = ++locating, fail = m => { if (my === locating) showStart(m + ' 아래에서 지역을 골라 주세요.'); };
+  if (!navigator.geolocation) return fail('이 화면에서는 위치를 쓸 수 없습니다.');
+  $('gps').disabled = true; $('gps').textContent = '위치를 찾는 중';
+  navigator.geolocation.getCurrentPosition(p => {
+    if (my !== locating) return;
+    const { latitude: a, longitude: b } = p.coords;
+    if (!inKorea(a, b)) return fail('위치가 한국 밖으로 나옵니다.');
+    $('gps').disabled = false; $('gps').textContent = '내 위치로 찾기';
+    S.here = snap(a, b, S.here);
+    setOrigin('내 위치', S.here.lat, S.here.lon, 'gps');
+  }, e => fail(e.code === 1 ? '위치 사용이 허용되지 않았습니다.' : '위치를 찾지 못했습니다.'), { timeout: 10000, maximumAge: 300000 });
+}
+function drawAges() { // 시작 화면과 설정에 같은 나이 고르기를 둔다
+  for (const id of ['ages', 'startAges']) $(id).innerHTML = Object.entries(AGES).map(([k, n]) => `<label><input type="checkbox" value="${k}"${S.ages.includes(k) ? ' checked' : ''}>${n}</label>`).join('');
+  $('ageMsg').textContent = $('startAgeMsg').textContent = '';
+}
+function drawSettings() {
+  $('fromNow').textContent = origin ? `지금 출발지는 ${origin.name}입니다.` : '출발지를 아직 고르지 않았습니다.';
+  $('limit').value = S.limit; $('limitOut').textContent = S.limit + '분'; $('wx').value = real() ? 'real' : S.wx;
+  drawAges();
+  const row = (kind, v, i, t) => `<li><span>${esc(v.name || '이름 없음')}<br><span class="small">${t}</span></span><button class="plain" type="button" data-kind="${kind}" data-i="${i}">되돌리기</button></li>`;
+  $('log').innerHTML = S.visits.map((v, i) => row('visits', v, i, v.date + ' ' + (v.rate === 'good' ? '좋았음, ' + backDay(v.date) + '부터 다시 나옴' : '별로, 계속 안 나옴'))).join('') + S.removed.map((v, i) => row('removed', v, i, '뺀 곳, 계속 안 나옴')).join('') || '<li class="small">아직 없습니다.</li>';
+}
+
+$('scene').innerHTML = `<svg class="map" viewBox="0 0 360 380" aria-hidden="true">${paper(360, 380)}<g fill="none" stroke-linecap="round"><path d="M-10 330C70 366 124 292 84 240S56 122 140 118 236 206 268 152 300 44 370 58" stroke="#fdf9ec" stroke-width="16"/><path d="M-10 330C70 366 124 292 84 240S56 122 140 118 236 206 268 152 300 44 370 58" stroke="#1d4633" stroke-width="2.5" stroke-dasharray="1 8"/></g>
+${[['park', 20, 236], ['zoo', 122, 276], ['aqua', 20, 112], ['kids', 100, 30], ['craft', 172, 88], ['museum', 196, 204], ['play', 274, 178], ['event', 236, 24]].map(([k, x, y], i) => `<svg x="${x}" y="${y}" width="72" height="72" viewBox="-6 -6 62 62">${sticker(k, i % 2 ? 7 : -7)}</svg>`).join('')}${frame(360, 380)}</svg>`;
+$('region').innerHTML = '<option value="">지역 고르기</option>' + REGIONS.map((r, i) => `<option value="${i}">${r[0]}</option>`).join('');
+$('region').onchange = e => { const r = REGIONS[e.target.value]; if (r) { locating++; $('gps').disabled = false; $('gps').textContent = '내 위치로 찾기'; setOrigin(r[0], r[1], r[2], r[0]); } };
+$('gps').onclick = locate;
+document.addEventListener('touchstart', () => {}, { passive: true }); // 아이폰은 이것이 있어야 눌림 표시가 나온다
+$('days').onclick = e => { const b = e.target.closest('[data-day]'); if (b) { date = S.day = b.dataset.day; calm(); render(); } };
+function doubled(e, page) {
+  // 연타하면 새로 들어온 카드까지 잇달아 눌린다. 0.5초 안에 같은 자리를 거듭 누른 것만 막는다. 쪽 넘김은 잃을 것이 없어 0.2초만 막고, 막힌 누름이 시간을 늘리지 않는다
+  const t = performance.now(), near = Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 40;
+  const again = near && (page ? t - tap.done < 200 : t - tap.t < 500);
+  tap = { t, done: again ? tap.done : t, x: e.clientX, y: e.clientY };
+  if (again) e.preventDefault();
+  return again;
+}
+$('result').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, t = performance.now();
+  if (doubled(e, act === 'more' || act === 'back')) return;
+  if (act === 'sky') { calm(); checkSky(true); return render(); }
+  const { c, list, st } = current();
+  const card = b.closest('[data-id]');
+  if (card && t < covered.until && covered.ids.includes(card.dataset.id)) return e.preventDefault();
+  if (act === 'go') return;
+  if (act === 'save') { // 카드와 떠 있는 알림은 그대로 두고 단추만 바꾼다
+    const id = card.dataset.id; document.querySelectorAll('.full').forEach(x => x.remove());
+    if (isSaved(id)) unsave(id);
+    else if (S.saved.length >= MAX_SAVED) { card.parentNode.insertAdjacentHTML('beforeend', `<p class="full">${MAX_SAVED}곳까지 담을 수 있습니다. 담은 곳에서 풀어 주세요.</p>`); return; }
+    else S.saved.push(savedItem(places.find(v => v.id === id), ymd(new Date())));
+    const at = card.parentNode; card.outerHTML = saveButton(id); at.querySelector('.save').focus({ preventScroll: true });
+    drawCount(); return save();
+  }
+  if (act === 'jump') { // 약도 스티커를 누르면 그 카드로
+    const to = document.querySelector(`.acts[data-id="${card.dataset.id}"]`).parentNode;
+    document.querySelectorAll('.here').forEach(x => x.classList.remove('here')); to.classList.add('here');
+    to.querySelector('h2').focus({ preventScroll: true }); to.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' });
+    if (!still.matches) to.querySelector('.pic').animate(SLAP, { duration: 260, easing: 'ease-out' });
+    return;
+  }
+  if (act === 'send') return void send(dayLetter(fillPage(st, list, c.weather), date, real() ? c.weather : null), $('send').lastChild);
+  if (act === 'more') { return turned('next', () => nextPage(st, list, c.weather), b.id === 'moreTop'); }
+  if (act === 'back') { return turned('back', () => { st.at = Math.max(0, st.at - 1); }); }
+  if (act === 'extend') {
+    const add = Math.min(30, MAX_MIN - c.limit); S.extra[date] = (S.extra[date] || 0) + add;
+    const now = current();
+    return turned('next', () => { if (!nextPage(now.st, now.list, now.c.weather)) dry = now.c.limit; });
+  }
+  if (act === 'shrink') { delete S.extra[date]; return turned('back'); }
+  if (act === 'undo') { const u = undo; calm(); return move('on', u.run); }
+  const id = card.dataset.id, p = places.find(v => v.id === id), slot = st.pages[st.at].indexOf(id);
+  const focus = () => { const h = document.querySelectorAll('#cards h2')[slot]; if (h) h.focus({ preventScroll: true }); };
+  if (act === 'went' || act === 'cancel') { calm(); if (act === 'went') asking = id; render(); return focus(); }
+  calm();
+  const kind = act === 'remove' ? 'removed' : 'visits', at = st.at, before = [...st.pages[at]];
+  const item = act === 'remove' ? { id, name: p.name, kind: p.kind } : { id, name: p.name, kind: p.kind, date: ymd(new Date()), rate: act };
+  S[kind].push(item);
+  const putBack = unsave(id);
+  undo = { slot, name: p.name, msg: act === 'remove' ? '뺐습니다. 계속 안 나옵니다.' : act === 'good' ? '좋았음으로 적었습니다. 60일 동안 안 나옵니다.' : '별로로 적었습니다. 계속 안 나옵니다.',
+    run: () => { putBack(); st.pages[at] = before; st.at = at; forget(kind, item); } };
+  move('off', () => { render(); focus(); }, act === 'remove' ? '' : act);
+});
+$('map').onkeydown = e => { const m = e.target.closest('.mark'); if (m && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); m.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); } };
+$('openSaved').onclick = () => { shelf = { asked: '', gone: null }; drawSaved(); if (!$('saved').open) $('saved').showModal(); };
+$('sendSaved').querySelector('button').onclick = () => send(letter('가 보고 싶은 곳', sendable(savedViews())), $('sendSaved').lastElementChild);
+$('closeSaved').onclick = () => $('saved').close();
+$('saved').onclose = closed;
+$('kept').onclick = e => {
+  const b = e.target.closest('[data-act]'); if (!b || doubled(e)) return;
+  const act = b.dataset.act; if (act === 'go') return;
+  const gone = shelf.gone, id = act === 'undo' ? gone.id : b.closest('[data-id]').dataset.id, row = S.saved.length - 1 - S.saved.findIndex(v => v.id === id);
+  shelf = { asked: act === 'went' ? id : '', gone: null };
+  if (act === 'undo') gone.run();
+  if (act === 'unsave' || act === 'good' || act === 'bad') {
+    const { name, kind } = S.saved.find(v => v.id === id), putBack = unsave(id), visit = { id, name, kind, date: ymd(new Date()), rate: act };
+    if (act !== 'unsave') S.visits.push(visit);
+    shelf.gone = { id, name, at: row, msg: act === 'unsave' ? '풀었습니다.' : act === 'good' ? '좋았음으로 적었습니다.' : '별로로 적었습니다.', run: () => { putBack(); S.visits = S.visits.filter(v => v !== visit); } };
+  }
+  drawSaved();
+  const to = shelf.gone ? $('kept').querySelector('.strip button') : [...$('kept').querySelectorAll('.acts')].find(x => x.dataset.id === id).parentNode.querySelector('h2');
+  to.focus({ preventScroll: true });
+};
+function closed() { calm(); if (skyLater) checkSky(); skyLater = false; save(); render(); } // 창을 닫으면 그동안 바뀐 것과 온 예보로 다시 그린다
+$('openSet').onclick = () => { drawSettings(); if (!$('set').open) $('set').showModal(); };
+$('closeSet').onclick = () => $('set').close();
+$('limit').oninput = e => { S.limit = +e.target.value; S.extra = {}; $('limitOut').textContent = S.limit + '분'; };
+for (const [id, msg] of [['ages', 'ageMsg'], ['startAges', 'startAgeMsg']]) $(id).onchange = e => {
+  const v = [...$(id).querySelectorAll(':checked')].map(i => i.value).join('');
+  if (!v) { e.target.checked = true; $(msg).textContent = '나이는 하나 이상 골라야 합니다.'; return; }
+  $(msg).textContent = ''; S.ages = v; save();
+};
+$('tryWx').hidden = !HERE;
+$('wx').onchange = e => { const v = e.target.value; S.sky = v === 'real' ? 'real' : 'fake'; if (v !== 'real') S.wx = v; S.judged.days = {}; skyLater = true; };
+$('log').onclick = e => { const b = e.target.closest('[data-kind]'); if (b) { forget(b.dataset.kind, S[b.dataset.kind][b.dataset.i]); drawSettings(); } };
+$('keep').onclick = () => { if (!before) return; locating++; origin = before; before = null; calm(); checkSky(); render(); };
+$('changeFrom').onclick = () => { $('set').close(); showStart('출발지를 다시 골라 주세요.'); };
+$('set').onclose = closed;
+document.addEventListener('visibilitychange', () => { if (document.hidden || !origin) return; if (covering()) skyLater = true; else { checkSky(); render(); } });
+
+// 지난 날짜의 고른 결과는 버린다
+const today = ymd(new Date());
+for (const k of Object.keys(S.picks)) if (k.slice(0, 10) < today || !goodPages(S.picks[k])) delete S.picks[k];
+for (const seen of [S.shown, S.also]) for (const k of Object.keys(seen)) if (dayGap(k, today) > SHOWN_DAYS) delete seen[k];
+for (const k of Object.keys(S.judged.days)) if (k < today) delete S.judged.days[k];
+for (const k of Object.keys(S.extra)) if (k < today || !Number.isFinite(S.extra[k])) delete S.extra[k];
+drawAges();
+const saved = REGIONS.find(r => r[0] === S.from);
+if (saved) setOrigin(saved[0], saved[1], saved[2], saved[0]); else { render(); if (S.from === 'gps') locate(); }
+</script>
+</body>
+</html>
